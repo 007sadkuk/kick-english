@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kick English</title>
+<meta name="claude:search" content="A kids' football English site. Short, simple English match reports for your favourite club (Barcelona, Real Madrid, Man City, Arsenal, Liverpool, Tottenham, PSG), a new daily question set, and player cards for stars like Yamal, Mbappe, Messi, Son and Haaland, with tap-a-word Korean meanings and read-aloud, small quizzes, a 'Who am I?' clue game, a goals maths game and a letter-tile spelling game. Bright pitch-green and blue-and-garnet look, like a junior football news site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: one scrolling page, pitch-green stage, blue and garnet stripes. Cards for news, big tap targets for a 7-year-old. */
+:root{--ink:#0B1F3A;--blue:#004D98;--garnet:#A50044;--grass:#1E8E4E;--chalk:#F4F7EF;--card:#FFFFFF;--line:#D5DDCF;--gold:#FFC83D;--mute:#4D5B70;
+--fd:'Baloo 2','Jua','Noto Sans KR',system-ui,sans-serif;--fb:'Nunito','Noto Sans KR',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--chalk);color:var(--ink);font-family:var(--fb);font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:#fff;position:relative;padding:0 16px 14px}
+.top::before{content:"";display:block;height:10px;margin:0 -16px 12px;background:repeating-linear-gradient(90deg,var(--blue) 0 32px,var(--garnet) 32px 64px)}
+.top-in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:48px;height:48px;flex:none}
+.brand h1{font-size:34px;font-weight:800;letter-spacing:.01em}
+.brand p{margin:0;font-family:var(--fd);font-size:16px;color:#BFD0EA}
+.stars{background:var(--gold);color:var(--ink);font-family:var(--fd);font-weight:800;border-radius:999px;padding:4px 16px;font-size:20px;white-space:nowrap}
+.nav{max-width:900px;margin:12px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+.nav button{background:transparent;border:2px solid #4E6A93;color:#fff;border-radius:999px;padding:6px 16px;min-height:44px;font-family:var(--fd);font-size:17px}
+.nav button:hover{background:#17335C}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+</style>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M24 11l7.5 5.4-2.9 8.8h-9.2l-2.9-8.8z" fill="#0B1F3A"/><path d="M24 11V4M31.5 16.4l6.4-4.6M28.6 25.2l4 6.2M19.4 25.2l-4 6.2M16.5 16.4l-6.4-4.6" stroke="#0B1F3A" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <div><h1>Kick English</h1><p id="subt">축구로 배우는 영어</p></div>
+    </div>
+    <div class="stars" id="stars" aria-live="polite">별 0개</div>
+  </div>
+  <nav class="nav" aria-label="메뉴">
+    <button type="button" data-go="daily">오늘의 문제</button>
+    <button type="button" data-go="news">오늘의 소식</button>
+    <button type="button" data-go="players">선수 카드</button>
+    <button type="button" data-go="math">골 수학</button>
+    <button type="button" data-go="spell">철자 게임</button>
+    <button type="button" data-go="bag">내 단어장</button>
+  </nav>
+</header>
+
+<style>
+.how{margin:18px auto 0;max-width:900px;padding:0 16px}
+.how .modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.how .modes span{font-family:var(--fd);font-size:17px}.how .modes button{border:2px solid var(--blue);background:#fff;border-radius:999px;min-height:44px;padding:4px 16px;font-family:var(--fd);font-size:16px}.how .modes button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.ko{margin:-4px 0 0;color:var(--mute);font-size:16px}.q p.ko{margin:0 0 6px;font-weight:600;font-size:15px;color:var(--mute)}.clues .ko{padding-left:0;line-height:1.5;margin:0 0 6px}.whobox .ko{color:#BFD0EA}
+.how p{margin:0;background:#E5F3E9;border-left:6px solid var(--grass);border-radius:10px;padding:10px 14px;font-size:16px}
+.sec{padding:26px 0 6px}
+.sec h2{font-size:28px;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:12px;height:28px;border-radius:4px;background:linear-gradient(var(--blue) 50%,var(--garnet) 50%)}
+.sec .sub{margin:4px 0 14px;color:var(--mute);font-size:16px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.kick{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;font-weight:800;color:var(--mute)}
+.badge{background:var(--ink);color:#fff;border-radius:6px;padding:1px 9px;font-family:var(--fd);font-size:14px}
+.badge.ucl{background:var(--blue)}
+.card h3{font-size:25px}
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px}
+.score .tm{font-family:var(--fd);font-size:18px;font-weight:600;text-align:center;overflow-wrap:anywhere}
+.score .tm.me{color:var(--gold)}
+.score .nums{font-family:var(--fd);font-weight:800;font-size:40px;line-height:1;white-space:nowrap}
+.score .nums i{font-style:normal;color:#8FA6C8;padding:0 6px}
+.txt{font-size:20px;line-height:1.9;margin:0}
+.w{background:none;border:0;border-bottom:1px dotted #7C9FCF;padding:0 1px;margin:0;color:inherit;font:inherit;line-height:inherit;border-radius:3px}
+.w:hover,.w.on{background:#FFF0B8}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:6px 16px;min-height:44px;font-family:var(--fd);font-size:17px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:#EEF3FB}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:#003C78}
+.btn svg{width:20px;height:20px}
+.quiz{border-top:2px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:12px}
+.q p{margin:0 0 6px;font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 16px;min-height:44px;font-weight:800;min-width:64px}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:#D9F2E0;border-color:var(--grass)}
+.opt.no{background:#FBDDE6;border-color:var(--garnet)}
+.fb{min-height:1.4em;font-size:16px;margin:6px 0 0;font-weight:700}
+.fb.ok{color:#146B39}.fb.no{color:var(--garnet)}
+</style>
+<div class="how"><p>단어를 콕 누르면 한국어 뜻이 나오고 소리가 들려요. <b>듣기</b>를 누르면 문장을 읽어 줘요. 퀴즈를 맞히면 별을 받아요.</p><div class="modes" role="group" aria-label="글 난이도"><span>글 난이도</span><button type="button" id="md-start" aria-pressed="true">입문 (아주 쉬운 글)</button><button type="button" id="md-normal" aria-pressed="false">보통</button></div></div>
+
+<style>
+.teams{display:flex;flex-wrap:wrap;gap:8px}
+.teams button{border:2px solid var(--blue);background:#fff;border-radius:999px;min-height:44px;padding:4px 16px;font-family:var(--fd);font-size:17px}
+.teams button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.dq{display:flex;flex-direction:column;gap:10px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+.dq:last-child{border-bottom:0;padding-bottom:0}
+.dnum{font-family:var(--fd);font-weight:800;color:var(--garnet);font-size:18px}
+</style>
+<div class="wrap">
+  <section class="sec" id="teams">
+    <h2>응원 팀 고르기</h2>
+    <p class="sub">팀을 고르면 소식·선수·골 수학·오늘의 문제가 그 팀으로 바뀌어요.</p>
+    <div class="teams" id="teambox" role="group" aria-label="응원 팀"></div>
+  </section>
+  <section class="sec" id="daily">
+    <h2>오늘의 문제</h2>
+    <p class="sub" id="dailynote"></p>
+    <div class="card"><div class="quiz" id="dailyq"></div></div>
+  </section>
+</div>
+
+<main class="wrap">
+  <section class="sec" id="news">
+    <h2>오늘의 소식</h2>
+    <p class="sub" id="newsnote"></p>
+    <div class="grid" id="newsgrid"></div>
+  </section>
+</main>
+
+<style>
+.phead{display:flex;gap:14px;align-items:center}
+.pnum{flex:none;width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--ink);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:32px;line-height:1}
+.pnum svg{width:34px;height:34px}
+.clues{margin:0;padding-left:26px;font-size:20px;line-height:1.9}
+.clues li{padding-left:4px}
+.whobox{background:linear-gradient(135deg,#0B1F3A 0%,#12396F 100%);color:#fff;border:0}
+.whobox h3{color:var(--gold)}
+.whobox .w{border-bottom-color:#8FB0E6}
+.whobox .w:hover,.whobox .w.on{background:#274C86}
+.whobox .opt{background:#fff;color:var(--ink);border-color:#fff}
+.whobox .opt.ok{background:#D9F2E0;border-color:var(--grass)}
+.whobox .opt.no{background:#FBDDE6;border-color:var(--garnet)}
+.whobox .btn{border-color:#fff;background:transparent;color:#fff}
+.whobox .btn:hover{background:#17335C}
+.whobox .btn:disabled{opacity:.4;cursor:default}
+.whobox .fb.ok{color:#9BE7B6}.whobox .fb.no{color:#FFB3C9}
+</style>
+<div class="wrap">
+  <section class="sec" id="players">
+    <h2>선수 카드</h2>
+    <p class="sub" id="plsub"></p>
+    <div class="grid">
+      <div class="card whobox wide" id="who">
+        <div class="kick"><span class="badge" style="background:var(--gold);color:var(--ink)">Who am I?</span><span style="color:#BFD0EA">단서를 모아 선수를 맞혀 봐요</span></div>
+        <h3>나는 누구일까요?</h3>
+        <ol class="clues txt" id="who-clues"></ol>
+        <div class="row"><button class="btn" type="button" id="who-more">다음 단서</button><button class="btn" type="button" id="who-read">단서 듣기</button></div>
+        <div class="opts" id="who-opts"></div>
+        <p class="fb" id="who-fb" aria-live="polite"></p>
+        <div class="row"><button class="btn" type="button" id="who-new">새 문제</button></div>
+      </div>
+    </div>
+    <div class="grid" id="plgrid" style="margin-top:16px"></div>
+  </section>
+</div>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:17px}
+.tbl th,.tbl td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--fd);font-size:15px;color:var(--mute);font-weight:600}
+.tbl td.n{font-family:var(--fd);font-weight:800;font-size:20px;white-space:nowrap}
+.tbl .tag{display:inline-block;border-radius:6px;padding:0 8px;font-size:14px;font-weight:800;background:#E5ECF7}
+.tbl .tag.a{background:#F6E1EA}
+.tblbox{overflow-x:auto}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans input{width:96px;min-height:44px;border:2px solid var(--ink);border-radius:12px;padding:4px 12px;font:800 20px var(--fd);text-align:center}
+</style>
+<div class="wrap">
+  <section class="sec" id="math">
+    <h2>골 수학</h2>
+    <p class="sub" id="mathsub"></p>
+    <div class="card">
+      <div class="tblbox"><table class="tbl" id="tbl"><thead><tr><th>날짜</th><th>경기장</th><th id="tblh">점수</th><th>상대</th></tr></thead><tbody></tbody></table></div>
+      <div class="quiz" id="mathq"></div>
+    </div>
+  </section>
+</div>
+
+<style>
+.slots{display:flex;gap:8px;flex-wrap:wrap;min-height:60px}
+.slot,.tile{width:56px;height:56px;border-radius:12px;font:800 28px var(--fd);display:inline-flex;align-items:center;justify-content:center;text-transform:lowercase}
+.slot{border:2px dashed var(--blue);background:#fff}
+.slot.f{border-style:solid;cursor:pointer}
+.tile{border:2px solid var(--ink);background:var(--gold)}
+.tile:disabled{opacity:.25;cursor:default}
+.mean{font-family:var(--fd);font-size:26px}
+.hint{color:var(--mute);font-size:16px}
+</style>
+<div class="wrap">
+  <section class="sec" id="spell">
+    <h2>철자 게임</h2>
+    <p class="sub">소리를 듣고 글자 조각을 순서대로 눌러 단어를 만들어요.</p>
+    <div class="card">
+      <div class="mean" id="sp-mean"></div>
+      <div class="row"><button class="btn" type="button" id="sp-hear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>소리 듣기</button><button class="btn" type="button" id="sp-clear">지우기</button></div>
+      <div class="slots" id="sp-slots" aria-label="내가 만든 단어"></div>
+      <div class="row" id="sp-tiles" aria-label="글자 조각"></div>
+      <div class="row"><button class="btn pri" type="button" id="sp-check">확인</button><button class="btn" type="button" id="sp-next">다음 단어</button></div>
+      <p class="fb" id="sp-fb" aria-live="polite"></p>
+    </div>
+  </section>
+</div>
+
+<style>
+.bag{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--blue);border-radius:999px;background:#fff;padding:0 4px 0 14px;min-height:44px}
+.chip b{font-family:var(--fd);font-size:19px}
+.chip span{color:var(--mute);font-size:15px;margin-left:4px}
+.chip button.x{border:0;background:none;width:36px;height:36px;font-size:20px;border-radius:50%}
+.chip button.s{border:0;background:none;font:inherit;display:inline-flex;align-items:center;gap:6px;padding:6px 0}
+.foot{max-width:900px;margin:28px auto 0;padding:16px 16px 120px;color:var(--mute);font-size:14px;line-height:1.6}
+.foot p{margin:0 0 6px}
+</style>
+<div class="wrap">
+  <section class="sec" id="bag">
+    <h2>내 단어장</h2>
+    <p class="sub">단어를 누른 뒤 “단어장에 넣기”를 누르면 여기에 모여요.</p>
+    <div class="card"><div class="bag" id="bagbox"></div></div>
+  </section>
+</div>
+<footer class="foot">
+  <p>경기 결과는 공개된 경기 기록 사이트(vavel 등)에서 확인하고, 주요 경기는 언론 보도와 구단 공식 사이트로 다시 맞춰 봤어요(2026년 12월 9일 경기까지, 보조 자료). 일부 경기는 한 곳에서만 확인했어요. 선수 소속팀·등번호·나라·포지션은 구단과 리그 공식 사이트, 경기 기록 사이트에서 2026년 12월 초에 확인했어요. 이적이 있으면 달라질 수 있어요. 영어 글은 아이 눈높이로 새로 쓴 글이에요.</p>
+  <p>새 경기가 있으면 Claude에게 “소식 갱신해 줘”라고 말해 주세요(결과는 자동으로 바뀌지 않아요). 오늘의 문제는 날짜마다 새로 골라져요. 소리는 기기에 들어 있는 영어 음성으로 나와요. 기기나 브라우저에 따라 안 들릴 수 있어요.</p>
+</footer>
+
+<style>
+.sheet{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:center;padding:0 12px 12px;z-index:20}
+.sheet.open{display:flex}
+.sheet-in{width:100%;max-width:560px;background:var(--ink);color:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.sheet-w{font-family:var(--fd);font-size:36px;font-weight:800;line-height:1.1;color:var(--gold)}
+.sheet-m{font-size:20px}
+.sheet .btn{border-color:#fff;background:transparent;color:#fff}
+.sheet .btn:hover{background:#17335C}
+.sheet .btn.pri{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-label="단어 뜻">
+  <div class="sheet-in">
+    <div class="sheet-w" id="sh-w"></div>
+    <div class="sheet-m" id="sh-m"></div>
+    <div class="row">
+      <button class="btn" type="button" id="sh-hear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>다시 듣기</button>
+      <button class="btn pri" type="button" id="sh-save">단어장에 넣기</button>
+      <button class="btn" type="button" id="sh-close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- data ---------- */
+var NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven'];
+// Results per team. h = home game. f = goals for the team, a = goals for the opponent.
+var TEAMS={
+ barca:{n:'Barcelona',ko:'바르셀로나',M:[
+  {d:'December 8',s:'12/8',k:'Champions League',h:true, o:'Manchester City',f:2,a:1},
+  {d:'December 5',s:'12/5',k:'La Liga',h:true, o:'Celta Vigo',f:4,a:1},
+  {d:'December 2',s:'12/2',k:'La Liga',h:true, o:'Atletico Madrid',f:2,a:1},
+  {d:'November 29',s:'11/29',k:'La Liga',h:false,o:'Deportivo',f:5,a:1},
+  {d:'November 25',s:'11/25',k:'Champions League',h:false,o:'Sabah',f:4,a:1}]},
+ real:{n:'Real Madrid',ko:'레알 마드리드',M:[
+  {d:'December 9',s:'12/9',k:'Champions League',h:false,o:'Arsenal',f:4,a:2},
+  {d:'December 6',s:'12/6',k:'La Liga',h:false,o:'Athletic Club',f:1,a:1},
+  {d:'December 2',s:'12/2',k:'La Liga',h:false,o:'Real Sociedad',f:4,a:0},
+  {d:'November 28',s:'11/28',k:'La Liga',h:true, o:'Alaves',f:1,a:2},
+  {d:'November 24',s:'11/24',k:'Champions League',h:true, o:'PSV Eindhoven',f:5,a:1}]},
+ city:{n:'Manchester City',ko:'맨체스터 시티',M:[
+  {d:'December 8',s:'12/8',k:'Champions League',h:false,o:'Barcelona',f:1,a:2},
+  {d:'December 5',s:'12/5',k:'Premier League',h:false,o:'Brentford',f:1,a:1},
+  {d:'December 2',s:'12/2',k:'Premier League',h:true, o:'Leeds United',f:2,a:0},
+  {d:'November 29',s:'11/29',k:'Premier League',h:false,o:'Arsenal',f:2,a:2},
+  {d:'November 24',s:'11/24',k:'Champions League',h:true, o:'Napoli',f:2,a:2}]},
+ arsenal:{n:'Arsenal',ko:'아스널',M:[
+  {d:'December 9',s:'12/9',k:'Champions League',h:true, o:'Real Madrid',f:2,a:4},
+  {d:'December 6',s:'12/6',k:'Premier League',h:false,o:'Tottenham',f:1,a:1},
+  {d:'December 2',s:'12/2',k:'Premier League',h:false,o:'Brentford',f:1,a:1},
+  {d:'November 29',s:'11/29',k:'Premier League',h:true, o:'Manchester City',f:2,a:2},
+  {d:'November 24',s:'11/24',k:'Champions League',h:true, o:'Borussia Dortmund',f:1,a:1}]},
+ liverpool:{n:'Liverpool',ko:'리버풀',M:[
+  {d:'December 9',s:'12/9',k:'Champions League',h:true, o:'Porto',f:1,a:2},
+  {d:'December 5',s:'12/5',k:'Premier League',h:false,o:'Chelsea',f:0,a:3},
+  {d:'December 2',s:'12/2',k:'Premier League',h:true, o:'Sunderland',f:2,a:1},
+  {d:'November 29',s:'11/29',k:'Premier League',h:false,o:'Everton',f:1,a:1},
+  {d:'November 25',s:'11/25',k:'Champions League',h:false,o:'Club Brugge',f:3,a:0}]},
+ spurs:{n:'Tottenham',ko:'토트넘',M:[
+  {d:'December 6',s:'12/6',k:'Premier League',h:true, o:'Arsenal',f:1,a:1},
+  {d:'December 3',s:'12/3',k:'Premier League',h:true, o:'Fulham',f:1,a:1},
+  {d:'November 29',s:'11/29',k:'Premier League',h:false,o:'Sunderland',f:2,a:0},
+  {d:'November 21',s:'11/21',k:'Premier League',h:true, o:'Ipswich Town',f:2,a:0},
+  {d:'November 7',s:'11/7',k:'Premier League',h:false,o:'Leeds United',f:0,a:1}]},
+ psg:{n:'Paris Saint-Germain',ko:'파리 생제르맹',M:[
+  {d:'December 8',s:'12/8',k:'Champions League',h:false,o:'Aston Villa',f:1,a:1},
+  {d:'December 4',s:'12/4',k:'Ligue 1',h:false,o:'Toulouse',f:2,a:0},
+  {d:'November 28',s:'11/28',k:'Ligue 1',h:true, o:'Lorient',f:2,a:0},
+  {d:'November 25',s:'11/25',k:'Champions League',h:true, o:'Roma',f:2,a:2},
+  {d:'November 21',s:'11/21',k:'Ligue 1',h:false,o:'Nice',f:3,a:2}]}
+};
+var TORDER=['barca','real','city','arsenal','liverpool','spurs','psg'];
+var TKEY='barca',TN='',TKO='',M=[],P=[];
+var KO={'Manchester City':'맨체스터 시티','Celta Vigo':'셀타 비고','Atletico Madrid':'아틀레티코 마드리드','Deportivo':'데포르티보','Sabah':'사바','Arsenal':'아스널','Athletic Club':'아틀레틱 클루브','Real Sociedad':'레알 소시에다드','Alaves':'알라베스','PSV Eindhoven':'PSV 에인트호번','Barcelona':'바르셀로나','Brentford':'브렌트퍼드','Leeds United':'리즈 유나이티드','Napoli':'나폴리','Real Madrid':'레알 마드리드','Tottenham':'토트넘','Borussia Dortmund':'보루시아 도르트문트','Porto':'포르투','Chelsea':'첼시','Sunderland':'선덜랜드','Everton':'에버턴','Club Brugge':'클뤼프 브뤼허','Fulham':'풀럼','Ipswich Town':'입스위치 타운','Aston Villa':'애스턴 빌라','Toulouse':'툴루즈','Lorient':'로리앙','Roma':'로마','Nice':'니스','Liverpool':'리버풀','Paris Saint-Germain':'파리 생제르맹'};
+var KOK={'Champions League':'챔피언스리그','La Liga':'라리가','Premier League':'프리미어리그','Ligue 1':'리그 1'};
+var GL={zero:'영, 0',france:'프랑스 (나라 이름)',uruguay:'우루과이 (나라 이름)',belgium:'벨기에 (나라 이름)',sweden:'스웨덴 (나라 이름)',germany:'독일 (나라 이름)',halftime:'전반전이 끝날 때',star:'스타, 가장 빛난 선수',lost:'졌어요',lose:'지다',drew:'비겼어요',against:'~를 상대로',point:'승점 1점',goals:'골 (여러 개)',premier:'프리미어 (잉글랜드 1부 리그)',ligue:'리그 (프랑스 리그 이름)',barcelona:'바르셀로나 (팀 이름)',atletico:'아틀레티코 (팀 이름)',madrid:'마드리드 (도시 이름)',deportivo:'데포르티보 (팀 이름)',sabah:'사바 (팀 이름)',villarreal:'비야레알 (팀 이름)',
+played:'경기를 했어요',scored:'골을 넣었어요',goal:'골',goals:'골 (여러 개)',won:'이겼어요',win:'승리, 이기다',beat:'~를 이겼어요',game:'경기',games:'경기 (여러 개)',home:'홈 (우리 경기장)',away:'원정 (상대 경기장)',
+at:'~에서',on:'~에 (날짜 앞에 써요)',in:'~ 안에서',a:'하나의',all:'모두',big:'큰',close:'아슬아슬한',by:'~ 차이로',gives:'주어요',team:'팀',points:'승점 (점수)',three:'셋, 3',two:'둘, 2',one:'하나, 1',four:'넷, 4',five:'다섯, 5',six:'여섯, 6',
+that:'그것은',is:'이에요',was:'이었어요',it:'그것은',this:'이것은',the:'그',those:'그 ~들',december:'12월',november:'11월',champions:'챔피언스 (우승팀들)',league:'리그',la:'라',liga:'리가',
+more:'더 많은',than:'~보다',how:'얼마나',many:'많은',did:'했나요',who:'누가',score:'점수, 골을 넣다',wins:'이겨요 (이기는 경기)',position:'포지션',country:'나라',from:'~에서',and:'그리고',
+draw:'비김',nobody:'아무도 ~않다',of:'~의',to:'~로',next:'다음',lot:'많음',
+plays:'뛰어요, 경기해요',play:'경기하다, 놀다',saintgermain:'생제르맹 (팀 이름의 일부)',for:'~팀에서, ~동안',he:'그는',wears:'입어요',number:'번호',joined:'~에 들어갔어요',before:'전에',when:'~했을 때',old:'나이 든',years:'해, 년',seven:'일곱, 7',ten:'열, 10',eleven:'열하나, 11',nine:'아홉, 9',used:'~하곤 했어요',then:'그 다음에',an:'하나의',i:'나는',am:'~이에요',
+england:'잉글랜드 (나라 이름)',spain:'스페인 (나라 이름)',brazil:'브라질 (나라 이름)',argentina:'아르헨티나 (나라 이름)',korea:'한국',south:'남쪽의',norway:'노르웨이 (나라 이름)',
+winger:'윙어 (옆쪽 공격수)',forward:'공격수',striker:'스트라이커 (골을 넣는 공격수)',defender:'수비수',midfielder:'미드필더 (가운데 선수)',
+inter:'인터',miami:'마이애미 (도시 이름)',lafc:'LAFC (미국 로스앤젤레스 팀)',manchester:'맨체스터 (도시 이름)',city:'시티 (팀 이름, 도시)',bayern:'바이에른 (팀 이름)',munich:'뮌헨 (도시 이름)',leeds:'리즈 (팀 이름)',united:'유나이티드 (팀 이름)',tottenham:'토트넘 (팀 이름)',borussia:'보루시아 (팀 이름)',dortmund:'도르트문트 (팀 이름)',napoli:'나폴리 (팀 이름)',paris:'파리 (도시 이름)',saint:'생 (팀 이름의 일부)',germain:'제르맹 (팀 이름의 일부)',golden:'금빛의',boot:'축구화',mls:'MLS (미국 프로축구 리그)',
+lionel:'리오넬 (이름)',messi:'메시 (성)',lamine:'라민 (이름)',yamal:'야말 (성)',raphinha:'하피냐 (선수 이름)',son:'손 (손흥민 선수의 성)',heungmin:'흥민 (이름)',erling:'엘링 (이름)',haaland:'홀란 (성)',kim:'김 (성)',minjae:'민재 (이름)',lee:'이 (성)',kangin:'강인 (이름)'};
+function newsNote(){var p=M[0].s.split('/');return '기준: '+p[0]+'월 '+p[1]+'일 경기까지 확인된 결과예요.'}
+var MODE='start';
+var STARS=0,SEEN={},BAG=[];
+try{STARS=parseInt(localStorage.getItem('ke_stars')||'0',10)||0;BAG=JSON.parse(localStorage.getItem('ke_bag')||'[]');if(!Array.isArray(BAG))BAG=[];}catch(e){BAG=[];}
+try{var sm=localStorage.getItem('ke_mode');if(sm==='normal'||sm==='start')MODE=sm}catch(e){}
+function ST(){return MODE==='start'}
+function cap(w){return w.charAt(0).toUpperCase()+w.slice(1)}
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function gl(n){return n===1?'goal':'goals'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function speak(t,rate){try{var s=window.speechSynthesis;if(!s)return;s.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/(\d)\s*[–-]\s*(\d)/g,'$1 to $2'));u.lang='en-US';u.rate=rate||0.8;var vs=s.getVoices();var v=vs.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||vs.filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;s.speak(u);}catch(e){}}
+function saveStars(){try{localStorage.setItem('ke_stars',String(STARS))}catch(e){}}
+function showStars(){$('stars').textContent='별 '+STARS+'개'}
+function award(key){if(SEEN[key])return;SEEN[key]=1;STARS++;saveStars();showStars()}
+function saveBag(){try{localStorage.setItem('ke_bag',JSON.stringify(BAG))}catch(e){}}
+var NAMESET={};
+function meaning(w){var k=w.toLowerCase().replace(/[^a-z]/g,'');return GL[k]||(NAMESET[k]?'이름이에요 (선수나 팀)':null)}
+function jp(n,a,b){var c=n.charCodeAt(n.length-1)-0xAC00;return n+((c>=0&&c<11172&&c%28!==0)?a:b)}
+function iga(n){return jp(n,'이','가')}
+function eun(n){return jp(n,'은','는')}
+
+/* ---------- tappable text ---------- */
+function tapHtml(text){
+  return text.split(' ').map(function(tok){
+    var m=tok.match(/^([^A-Za-z0-9]*)([A-Za-z0-9–-]+)([^A-Za-z0-9]*)$/);
+    if(!m)return esc(tok);
+    return esc(m[1])+'<button type="button" class="w" data-w="'+esc(m[2])+'">'+esc(m[2])+'</button>'+esc(m[3]);
+  }).join(' ');
+}
+var cur=null;
+function openWord(w,btn){
+  cur=w;
+  $('sh-w').textContent=w;
+  var mn=meaning(w);
+  $('sh-m').textContent=mn?mn:(/^\d/.test(w)?'숫자예요':'뜻은 부모님과 함께 찾아봐요');
+  $('sheet').classList.add('open');
+  var on=document.querySelectorAll('.w.on');for(var i=0;i<on.length;i++)on[i].classList.remove('on');
+  if(btn)btn.classList.add('on');
+  speak(w,0.7);
+  refreshSave();
+}
+function inBag(w){return BAG.some(function(b){return b.toLowerCase()===w.toLowerCase()})}
+function refreshSave(){var b=$('sh-save');if(!cur)return;var has=inBag(cur);b.textContent=has?'단어장에 있어요':'단어장에 넣기';b.disabled=has;b.style.opacity=has?.6:1}
+
+/* ---------- quiz ---------- */
+function numOpts(ans){var a=ans===0?[0,1,2]:[ans-1,ans,ans+1];return a.map(function(n){return NW[n]})}
+function quizHtml(id,q){
+  var o=q.o.map(function(t,i){return '<button type="button" class="opt" data-q="'+id+'" data-i="'+i+'">'+esc(t)+'</button>'}).join('');
+  return '<div class="q" data-qid="'+id+'" data-ans="'+q.a+'" data-kind="'+(q.kind||'')+'" data-ref="'+(q.ref===undefined?'':q.ref)+'"><p>'+esc(q.p)+'</p>'+(ST()&&q.ko?'<p class="ko">'+esc(q.ko)+'</p>':'')+'<div class="opts">'+o+'</div><p class="fb" aria-live="polite"></p></div>';
+}
+function digitOpts(ans,max){var st=ans<=0?0:(ans>=max?Math.max(0,max-2):ans-1);return [String(st),String(st+1),String(st+2)]}
+function qFor(kind,m){
+  var s=ST(),ok=KO[m.o]||m.o,r;
+  if(kind==='goals')r={p:s?TN+' goals?':'How many goals did '+TN+' score?',ko:iga(TKO)+' 넣은 골은 몇 개일까요?',o:numOpts(m.f),a:numOpts(m.f).indexOf(NW[m.f])};
+  else if(kind==='oppgoals')r={p:s?m.o+' goals?':'How many goals did '+m.o+' score?',ko:ok+'의 골은 몇 개일까요?',o:numOpts(m.a),a:numOpts(m.a).indexOf(NW[m.a])};
+  else if(kind==='diff'){var d=m.f-m.a;r={p:s?'How many more goals?':'How many more goals did '+TN+' score than '+m.o+'?',ko:eun(TKO)+' '+ok+'보다 몇 골 더 넣었을까요?',o:numOpts(d),a:numOpts(d).indexOf(NW[d])}}
+  else if(kind==='who'){r={p:s?'Who wins?':'Who won?',ko:'이긴 팀은 어디일까요?',o:[TN,m.o,s?'Draw':'It was a draw'],a:m.f>m.a?0:(m.f<m.a?1:2)}}
+  else if(kind==='ha'){r={p:s?'Home or away?':'Was it a home game or an away game?',ko:'홈 경기일까요, 원정 경기일까요?',o:s?['Home','Away']:['Home game','Away game'],a:m.h?0:1}}
+  r.kind=kind;r.ref=m.idx;return r;
+}
+function onOpt(btn){
+  var box=btn.closest('.q');if(!box||box.getAttribute('data-done'))return;
+  var id=box.getAttribute('data-qid'),i=parseInt(btn.getAttribute('data-i'),10),ans=parseInt(box.getAttribute('data-ans'),10);
+  var fb=box.querySelector('.fb');
+  if(i===ans){
+    btn.classList.add('ok');fb.className='fb ok';fb.textContent='Great job! 잘했어요!';box.setAttribute('data-done','1');
+    var all=box.querySelectorAll('.opt');for(var k=0;k<all.length;k++)all[k].disabled=true;
+    if(!box.getAttribute('data-miss'))award(id);
+  }else{
+    btn.classList.add('no');btn.disabled=true;box.setAttribute('data-miss','1');fb.className='fb no';fb.textContent='Try again! 다시 해 봐요.';
+  }
+}
+
+/* ---------- news cards ---------- */
+function resWord(m){return m.f>m.a?'W':(m.f<m.a?'L':'D')}
+function matchText(m,extra){
+  var r=resWord(m),res=r==='W'?TN+' won '+m.f+'–'+m.a+'!':(r==='L'?TN+' lost '+m.f+'–'+m.a+'.':'It was a draw, '+m.f+'–'+m.a+'.');
+  var s=TN+' played '+m.o+' '+(m.h?'at home':'away')+' on '+m.d+'. '+TN+' scored '+NW[m.f]+' '+gl(m.f)+'. '+m.o+' scored '+NW[m.a]+' '+gl(m.a)+'. '+res;
+  return extra?s+' '+extra:s;
+}
+function scoreHtml(m){
+  var me='<div class="tm me">'+esc(TN)+'</div>',op='<div class="tm">'+esc(m.o)+'</div>';
+  var l=m.h?me:op,r=m.h?op:me,ln=m.h?m.f:m.a,rn=m.h?m.a:m.f;
+  return '<div class="score" aria-label="'+esc(m.h?TN+' '+m.f+', '+m.o+' '+m.a:m.o+' '+m.a+', '+TN+' '+m.f)+'">'+l+'<div class="nums">'+ln+'<i>–</i>'+rn+'</div>'+r+'</div>';
+}
+function matchTextS(m){var r=m.f>m.a?TN+' wins!':(m.f<m.a?m.o+' wins!':'Draw!');return TN+' '+m.f+'. '+m.o+' '+m.a+'. '+r+' '+(m.h?'Home game.':'Away game.')}
+function matchKoS(m){var ok=KO[m.o]||m.o,r=m.f>m.a?iga(TKO)+' 이겼어요!':(m.f<m.a?iga(ok)+' 이겼어요!':'비겼어요!');return TKO+' '+m.f+'골, '+ok+' '+m.a+'골. '+r+' '+(m.h?'홈 경기예요.':'원정 경기예요.')}
+function card(opts){
+  return '<article class="card'+(opts.wide?' wide':'')+'"><div class="kick">'+opts.kick+'</div><h3>'+esc(opts.title)+'</h3>'+(opts.score||'')+
+   '<p class="txt" data-say="'+esc(opts.text)+'">'+tapHtml(opts.text)+'</p>'+(ST()&&opts.ko?'<p class="ko">'+esc(opts.ko)+'</p>':'')+
+   '<div class="row"><button type="button" class="btn pri" data-read="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>듣기</button></div>'+
+   '<div class="quiz">'+opts.quiz+'</div></article>';
+}
+function kick(m){return '<span class="badge'+(m.k==='Champions League'?' ucl':'')+'">'+esc(m.k)+'</span><span>'+esc(m.d)+'</span>'}
+function cnt(r){return M.filter(function(m){return resWord(m)===r}).length}
+function best(list,score){var b=list[0];list.forEach(function(i){if(score(i)>score(b))b=i});return b}
+function renderNews(){
+  var st=ST(),n=M.length,wins=cnt('W'),dr=cnt('D'),lo=cnt('L'),sum=M.reduce(function(t,m){return t+m.f},0);
+  var h=[],m0=M[0],r0=resWord(m0);
+  h.push(card({wide:true,kick:kick(m0),title:r0==='W'?(st?TN+' wins!':TN+' beat '+m0.o+'!'):(r0==='L'?(st?m0.o+' wins!':m0.o+' beat '+TN+'!'):(st?'A draw':TN+' and '+m0.o+' draw')),score:scoreHtml(m0),
+    text:st?matchTextS(m0):matchText(m0,r0==='W'?'A win gives a team three points.':(r0==='D'?'A draw gives a team one point.':'')),ko:matchKoS(m0),
+    quiz:quizHtml('n0a',qFor('goals',m0))+quizHtml('n0b',qFor('who',m0))}));
+  var wq={p:st?TN+' wins?':'How many games did '+TN+' win?',ko:iga(TKO)+' 이긴 경기는 몇 번일까요?',o:digitOpts(wins,n),a:0,kind:'wins'};wq.a=wq.o.indexOf(String(wins));
+  h.push(card({wide:true,kick:'<span class="badge">Last five games</span><span>'+esc(M[n-1].d)+' – '+esc(M[0].d)+'</span>',title:st?'Five games':'Five games, '+wins+(wins===1?' win':' wins'),
+    text:st?'Five games. Win: '+wins+'. Draw: '+dr+'. Lose: '+lo+'. Goals: '+sum+'.':TN+' played '+NW[n]+' games. '+TN+' won '+NW[wins]+', drew '+NW[dr]+' and lost '+NW[lo]+'. '+TN+' scored '+sum+' goals in those games.'+(sum>=8?' That is a lot of goals!':''),
+    ko:n+'경기: '+wins+'승 '+dr+'무 '+lo+'패, 넣은 골은 모두 '+sum+'골!',
+    quiz:quizHtml('n1a',wq)}));
+  var idx=[];for(var i=1;i<n;i++)idx.push(i);
+  var c=best(idx,function(i){return M[i].f+M[i].a});idx=idx.filter(function(i){return i!==c});
+  var dd=idx.filter(function(i){return M[i].k==='Champions League'})[0];if(dd===undefined)dd=best(idx,function(i){return M[i].f});idx=idx.filter(function(i){return i!==dd});
+  var e=best(idx,function(i){return -Math.abs(M[i].f-M[i].a)});
+  var mc=M[c],md=M[dd],me=M[e],tot=mc.f+mc.a,mg=Math.abs(me.f-me.a);
+  h.push(card({kick:kick(mc),title:st?cap(NW[tot])+' '+gl(tot)+'!':'A game with '+NW[tot]+' '+gl(tot)+'!',score:scoreHtml(mc),text:st?matchTextS(mc):matchText(mc,tot>=5?'That is a lot of goals!':''),ko:matchKoS(mc),
+    quiz:quizHtml('n2a',qFor('goals',mc))+quizHtml('n2b',qFor(mc.f>mc.a?'diff':'oppgoals',mc))}));
+  h.push(card({kick:kick(md),title:st?md.k:'A '+md.k+' game',score:scoreHtml(md),text:st?matchTextS(md):matchText(md,'This game was in '+(md.k==='La Liga'?'':'the ')+md.k+'.'),ko:matchKoS(md)+' '+(KOK[md.k]||md.k)+' 경기예요.',
+    quiz:quizHtml('n3a',qFor('ha',md))+quizHtml('n3b',qFor('goals',md))}));
+  h.push(card({wide:true,kick:kick(me),title:mg<=1?(st?'Close game':'A close game'):'Another game',score:scoreHtml(me),
+    text:st?matchTextS(me):matchText(me,mg<=1?'It was a close game.'+(me.f>me.a?' '+TN+' won by one goal.':(me.f<me.a?' '+TN+' lost by one goal.':'')):''),ko:matchKoS(me)+(mg===1?' 한 골 차였어요.':''),
+    quiz:quizHtml('n4a',qFor('oppgoals',me))+quizHtml('n4b',qFor(me.f>me.a?'diff':'who',me))}));
+  $('newsgrid').innerHTML=h.join('');
+  $('newsnote').textContent=newsNote();
+}
+
+/* ---------- players ---------- */
+var ALLP=[
+ {t:'barca',n:'Lamine Yamal',c:'Barcelona',pos:'winger',co:'Spain',no:10,f:'He joined Barcelona when he was seven years old.'},
+ {t:'barca',n:'Raphinha',c:'Barcelona',pos:'winger',co:'Brazil',no:11,f:'He used to play for Leeds United in England.'},
+ {t:'barca',n:'Fermin Lopez',c:'Barcelona',pos:'midfielder',co:'Spain',no:null,f:'He scored against Manchester City.'},
+ {t:'barca',n:'Anthony Gordon',c:'Barcelona',pos:'winger',co:'England',no:null,f:'He scored against Celta Vigo.'},
+ {t:'real',n:'Kylian Mbappe',c:'Real Madrid',pos:'forward',co:'France',no:null,f:'He scored two goals against Arsenal.'},
+ {t:'real',n:'Jude Bellingham',c:'Real Madrid',pos:'midfielder',co:'England',no:null,f:'He scored against Arsenal before half-time.'},
+ {t:'real',n:'Vinicius Junior',c:'Real Madrid',pos:'winger',co:'Brazil',no:null,f:'He scored against PSV Eindhoven.'},
+ {t:'real',n:'Federico Valverde',c:'Real Madrid',pos:'midfielder',co:'Uruguay',no:null,f:'He scored against PSV Eindhoven.'},
+ {t:'city',n:'Erling Haaland',c:'Manchester City',pos:'striker',co:'Norway',no:9,f:'He joined Manchester City from Borussia Dortmund in 2022.'},
+ {t:'city',n:'Jeremy Doku',c:'Manchester City',pos:'winger',co:'Belgium',no:null,f:'He was the star against Leeds United.'},
+ {t:'arsenal',n:'Martin Odegaard',c:'Arsenal',pos:'midfielder',co:'Norway',no:null,f:'He scored against Real Madrid.'},
+ {t:'arsenal',n:'Viktor Gyokeres',c:'Arsenal',pos:'striker',co:'Sweden',no:null,f:'He scored against Real Madrid.'},
+ {t:'liverpool',n:'Florian Wirtz',c:'Liverpool',pos:'midfielder',co:'Germany',no:null,f:'He scored against Porto in the Champions League.'},
+ {t:'liverpool',n:'Alexander Isak',c:'Liverpool',pos:'striker',co:'Sweden',no:null,f:'He scored two goals against Ipswich Town.'},
+ {t:'spurs',n:'Lucas Bergvall',c:'Tottenham',pos:'midfielder',co:'Sweden',no:null,f:'He scored against Fulham.'},
+ {t:'psg',n:'Ousmane Dembele',c:'Paris Saint-Germain',pos:'forward',co:'France',no:null,f:'He scored against Lorient.'},
+ {t:'psg',n:'Senny Mayulu',c:'Paris Saint-Germain',pos:'midfielder',co:'France',no:null,f:'He scored against Lorient.'},
+ {t:'psg',n:'Ferran Torres',c:'Paris Saint-Germain',pos:'forward',co:'Spain',no:9,f:'He scored against Toulouse.'},
+ {t:'*',n:'Lionel Messi',c:'Inter Miami',pos:'forward',co:'Argentina',no:10,f:'He used to play for Barcelona. He won the 2026 MLS Golden Boot.'},
+ {t:'*',n:'Son Heung-min',c:'LAFC',pos:'forward',co:'South Korea',no:7,f:'He played for Tottenham for ten years. Then he joined LAFC.'},
+ {t:'*',n:'Kim Min-jae',c:'Bayern Munich',pos:'defender',co:'South Korea',no:3,f:'He joined Bayern Munich from Napoli in 2023.'},
+ {t:'*',n:'Lee Kang-in',c:'Atletico Madrid',pos:'midfielder',co:'South Korea',no:null,f:'He joined Atletico Madrid in 2026. Before that, he played for Paris Saint-Germain.'}
+];
+function applyTeam(k){
+  if(!TEAMS[k])k='barca';TKEY=k;var t=TEAMS[k];TN=t.n;TKO=t.ko;M=t.M;M.forEach(function(m,i){m.idx=i});
+  P=ALLP.filter(function(p){return p.t===k}).concat(ALLP.filter(function(p){return p.t==='*'}));
+}
+(function(){ALLP.forEach(function(p){p.n.split(/[\s-]+/).forEach(function(w){NAMESET[w.toLowerCase().replace(/[^a-z]/g,'')]=1})});
+ Object.keys(TEAMS).forEach(function(k){TEAMS[k].n.split(/[\s-]+/).forEach(function(w){NAMESET[w.toLowerCase().replace(/[^a-z]/g,'')]=1});TEAMS[k].M.forEach(function(m){m.o.split(/[\s-]+/).forEach(function(w){NAMESET[w.toLowerCase().replace(/[^a-z]/g,'')]=1})})})})();
+function art(w){return /^[aeiou]/i.test(w)?'an':'a'}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function pick3(list,ans,k){var u=uniq(list),i=u.indexOf(ans);var a=[ans,u[(i+1)%u.length],u[(i+2)%u.length]];var r=k%3;var o=a.slice(r).concat(a.slice(0,r));return {o:o,a:o.indexOf(ans)}}
+function clubKo(c){return KO[c]||c}
+var OKO={'Spain':'스페인','Brazil':'브라질','Argentina':'아르헨티나','South Korea':'대한민국','Norway':'노르웨이','France':'프랑스','England':'잉글랜드','Uruguay':'우루과이','Belgium':'벨기에','Sweden':'스웨덴','Germany':'독일'};
+var PKO={'winger':'윙어','forward':'공격수','striker':'스트라이커','defender':'수비수','midfielder':'미드필더'};
+function playerTextS(p){return 'Team: '+p.c+'. Position: '+p.pos+'.'+(p.no!==null?' Number: '+p.no+'.':'')+' Country: '+p.co+'.'}
+function playerKoS(p){return '팀: '+clubKo(p.c)+'. 포지션: '+PKO[p.pos]+'.'+(p.no!==null?' 번호: '+p.no+'번.':'')+' 나라: '+OKO[p.co]+'.'}
+function playerText(p){
+  var s=p.n+' plays for '+p.c+'. He is '+art(p.pos)+' '+p.pos+'.';
+  if(p.no!==null)s+=' He wears number '+NW[p.no]+'.';
+  s+=' He is from '+p.co+'. '+p.f;
+  return s;
+}
+var BALL='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#0B1F3A" stroke-width="3"/><path d="M24 12l7 5-2.7 8h-8.6L17 17z" fill="#0B1F3A"/></svg>';
+function playerQ(i,kind){
+  var p=P[i],stp=ST(),clubs=P.map(function(x){return x.c}),cos=P.map(function(x){return x.co});
+  if(kind==='club'){var r=pick3(clubs,p.c,i);return {p:stp?p.n+': team?':'Which team does '+p.n+' play for?',ko:'이 선수가 뛰는 팀은 어디일까요?',o:r.o,a:r.a,kind:'club',ref:i}}
+  var r2=pick3(cos,p.co,i);return {p:stp?p.n+': country?':'Where is '+p.n+' from?',ko:'이 선수는 어느 나라 사람일까요?',o:r2.o,a:r2.a,kind:'country',ref:i}}
+function renderPlayers(){
+  var h=P.map(function(p,i){
+    var stp=ST();
+    var q=playerQ(i,i%2===0?'club':'country');
+    var txt=stp?playerTextS(p):playerText(p);
+    return '<article class="card"><div class="phead"><div class="pnum">'+(p.no!==null?p.no:BALL)+'</div><div><h3>'+esc(p.n)+'</h3><div class="kick"><span class="badge">'+esc(p.c)+'</span><span>'+esc(p.co)+'</span></div></div></div>'+
+     '<p class="txt" data-say="'+esc(txt)+'">'+tapHtml(txt)+'</p>'+(stp?'<p class="ko">'+esc(playerKoS(p))+'</p>':'')+
+     '<div class="row"><button type="button" class="btn pri" data-read="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>듣기</button></div>'+
+     '<div class="quiz">'+quizHtml('p'+i,q)+'</div></article>';
+  }).join('');
+  $('plgrid').innerHTML=h;
+}
+
+/* ---------- who am i ---------- */
+var WH=null;
+function cluesFor(p){
+  if(ST()){var c=['Team: '+p.c+'.','Position: '+p.pos+'.','Country: '+p.co+'.'];if(p.no!==null)c.push('Number: '+p.no+'.');return c}
+  var d=['I play for '+p.c+'.','I am '+art(p.pos)+' '+p.pos+'.','I am from '+p.co+'.'];if(p.no!==null)d.push('I wear number '+NW[p.no]+'.');return d}
+function cluesKo(p){var c=['팀: '+clubKo(p.c)+'.','포지션: '+PKO[p.pos]+'.','나라: '+OKO[p.co]+'.'];if(p.no!==null)c.push('번호: '+p.no+'번.');return c}
+function newWho(){
+  var i;do{i=Math.floor(Math.random()*P.length)}while(WH&&P[i]===WH.p&&P.length>1);
+  var p=P[i],others=P.filter(function(x){return x!==p}),o=[p];
+  while(o.length<3){var x=others[Math.floor(Math.random()*others.length)];if(o.indexOf(x)<0)o.push(x)}
+  for(var k=o.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=o[k];o[k]=o[j];o[j]=t}
+  WH={p:p,shown:1,opts:o,done:false};drawWho();
+}
+function drawWho(){
+  var cl=cluesFor(WH.p);
+  var ko=cluesKo(WH.p);$('who-clues').innerHTML=cl.slice(0,WH.shown).map(function(c,i){return '<li>'+tapHtml(c)+(ST()?'<div class="ko">'+esc(ko[i])+'</div>':'')+'</li>'}).join('');
+  $('who-clues').setAttribute('data-say',cl.slice(0,WH.shown).join(' '));
+  $('who-more').disabled=WH.done||WH.shown>=cl.length;
+  $('who-opts').innerHTML=WH.opts.map(function(x,i){return '<button type="button" class="opt" data-who="'+i+'"'+(WH.done?' disabled':'')+'>'+esc(x.n)+'</button>'}).join('');
+  if(!WH.done){$('who-fb').textContent='';$('who-fb').className='fb'}
+}
+function onWho(i){
+  if(WH.done)return;
+  var fb=$('who-fb'),btn=document.querySelector('[data-who="'+i+'"]');
+  if(WH.shown<3){fb.className='fb no';fb.textContent='단서를 3개까지 모은 뒤에 골라 봐요.';return}
+  if(WH.opts[i]===WH.p){WH.done=true;btn.classList.add('ok');fb.className='fb ok';fb.textContent='Great job! 정답: '+WH.p.n;award('who-'+WH.p.n);drawWhoKeep(btn,i)}
+  else{btn.classList.add('no');btn.disabled=true;fb.className='fb no';fb.textContent='Try again! 단서를 다시 읽어 봐요.'}
+}
+function drawWhoKeep(btn,i){var all=document.querySelectorAll('#who-opts .opt');for(var k=0;k<all.length;k++)all[k].disabled=true;$('who-more').disabled=true}
+
+/* ---------- math ---------- */
+function renderMath(){
+  var rows=M.map(function(m){
+    return '<tr><td>'+esc(m.s)+'</td><td><span class="tag'+(m.h?'':' a')+'">'+(m.h?'Home':'Away')+'</span></td><td class="n">'+m.f+' – '+m.a+'</td><td>'+esc(m.o)+'</td></tr>';
+  }).join('');
+  document.querySelector('#tbl tbody').innerHTML=rows;
+  $('tblh').textContent='점수 ('+TN+' 기준)';
+  var sum=M.reduce(function(t,m){return t+m.f},0);
+  var names=M.map(function(m){return m.o+' ('+m.s+')'});
+  var tot=M.map(function(m){return m.f+m.a}),fo=M.map(function(m){return m.f});
+  function uniqMax(a){var mx=Math.max.apply(null,a);return a.filter(function(x){return x===mx}).length===1?a.indexOf(mx):-1}
+  var q2,mi=uniqMax(tot);
+  if(mi>=0)q2={p:ST()?'Most goals? (both teams)':'Which game had the most goals in total (both teams)?',ko:'두 팀 골을 합쳐 가장 많았던 경기는 어느 것일까요?',kind:'maxgames',o:names,a:mi};
+  else if((mi=uniqMax(fo))>=0)q2={p:ST()?TN+' most goals?':'In which game did '+TN+' score the most goals?',ko:TKO+'의 골이 가장 많았던 경기는 어느 것일까요?',kind:'maxfor',o:names,a:mi};
+  else{var d=M.filter(function(m){return m.f===m.a}).length;q2={p:ST()?'How many draws?':'How many games were a draw?',ko:'비긴 경기는 몇 번일까요?',kind:'draws',o:digitOpts(d,M.length),a:0};q2.a=q2.o.indexOf(String(d))}
+  if(q2.kind!=='draws'&&q2.a>3){q2.o=[names[q2.a]].concat(names.filter(function(x,i){return i!==q2.a}).slice(0,2));q2.a=0}
+  else if(q2.kind!=='draws'){var keep=[q2.a];for(var z=0;z<M.length&&keep.length<3;z++)if(keep.indexOf(z)<0)keep.push(z);keep.sort(function(a,b){return a-b});q2.o=keep.map(function(i){return names[i]});q2.a=keep.indexOf(q2.a)}
+  var html='<div class="q" data-qid="m1" data-numeric="1"><p>'+esc(TKO)+'의 다섯 경기에서 넣은 골을 모두 더하면 몇 골일까요?</p><div class="ans"><input id="m1in" type="number" inputmode="numeric" min="0" max="99" aria-label="정답 숫자"><button class="btn pri" type="button" id="m1ck">확인</button></div><p class="fb" id="m1fb" aria-live="polite"></p></div>'+
+   quizHtml('m2',q2);
+  $('mathq').innerHTML=html;
+  $('m1ck').addEventListener('click',function(){
+    var v=parseInt($('m1in').value,10),fb=$('m1fb');
+    if(isNaN(v)){fb.className='fb no';fb.textContent='숫자를 써 주세요.';return}
+    if(v===sum){fb.className='fb ok';fb.textContent='Great job! 잘했어요! 모두 '+sum+'골이에요.';award('m1-'+TKEY)}
+    else{fb.className='fb no';fb.textContent='다시 더해 봐요. 표의 앞 숫자만 더해요.'}
+  });
+}
+
+/* ---------- spelling ---------- */
+var W=[['goal','골'],['ball','공'],['kick','차다'],['team','팀'],['win','이기다'],['pass','패스하다'],['fan','팬'],['run','달리다'],['keeper','골키퍼'],['score','골을 넣다']];
+var wi=0,tiles=[],placed=[];
+function shuffleWord(w){var a=w.split(''),t=0;do{for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}t++}while(a.join('')===w&&t<20);return a}
+function loadSpell(){
+  var w=W[wi][0];tiles=shuffleWord(w).map(function(c,i){return {c:c,id:i,used:false}});placed=[];
+  $('sp-mean').textContent=W[wi][1];$('sp-fb').textContent='';$('sp-fb').className='fb';drawSpell();
+}
+function drawSpell(){
+  var w=W[wi][0],s='';
+  for(var i=0;i<w.length;i++){var p=placed[i];s+=p!==undefined?'<button type="button" class="slot f" data-rm="'+i+'" aria-label="지우기 '+esc(tiles[p].c)+'">'+esc(tiles[p].c)+'</button>':'<span class="slot"></span>'}
+  $('sp-slots').innerHTML=s;
+  $('sp-tiles').innerHTML=tiles.map(function(t){return '<button type="button" class="tile" data-t="'+t.id+'"'+(t.used?' disabled':'')+'>'+esc(t.c)+'</button>'}).join('');
+}
+function onTile(id){
+  var w=W[wi][0];if(placed.length>=w.length)return;
+  tiles[id].used=true;placed.push(id);drawSpell();
+}
+function onRemove(pos){
+  var id=placed[pos];tiles[id].used=false;placed.splice(pos,1);drawSpell();
+}
+function checkSpell(){
+  var w=W[wi][0],fb=$('sp-fb');
+  if(placed.length<w.length){fb.className='fb no';fb.textContent='글자를 더 눌러 주세요.';return}
+  var got=placed.map(function(i){return tiles[i].c}).join('');
+  if(got===w){fb.className='fb ok';fb.textContent='Great job! '+w+' 맞아요!';speak(w,0.7);award('sp-'+w)}
+  else{fb.className='fb no';fb.textContent='조금 달라요. 소리를 다시 들어 봐요.'}
+}
+
+/* ---------- word bag ---------- */
+function renderBag(){
+  var b=$('bagbox');
+  if(!BAG.length){b.innerHTML='<span class="hint">아직 비어 있어요. 소식에서 단어를 눌러 보세요.</span>';return}
+  b.innerHTML=BAG.map(function(w,i){var m=meaning(w);return '<span class="chip"><button type="button" class="s" data-say="'+esc(w)+'"><b>'+esc(w)+'</b><span>'+esc(m||'')+'</span></button><button type="button" class="x" data-del="'+i+'" aria-label="'+esc(w)+' 지우기">×</button></span>'}).join('');
+}
+
+/* ---------- daily questions ---------- */
+function hashStr(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function seedRand(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function shuf(a,seed){var r=seedRand(seed),b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var x=b[i];b[i]=b[j];b[j]=x}return b}
+var DAYOVR=null;
+function dayNum(){if(DAYOVR!==null)return DAYOVR;var n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000)}
+function dayLabel(n){var d=new Date(n*86400000);return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'}
+function wordQ(i){
+  var w=W[i],o=[w[1],W[(i+1)%W.length][1],W[(i+3)%W.length][1]],k=i%3;o=o.slice(k).concat(o.slice(0,k));
+  return {p:ST()?'"'+w[0]+'" = ?':'What does "'+w[0]+'" mean?',ko:'"'+w[0]+'"은 무슨 뜻일까요?',o:o,a:o.indexOf(w[1]),kind:'word',ref:i};
+}
+function dailyPools(){
+  var A=[],B=[],C=[];
+  M.forEach(function(m){['goals','oppgoals','who','ha'].concat(m.f>m.a?['diff']:[]).forEach(function(k){A.push({m:m,build:function(){return qFor(k,m)}})})});
+  P.forEach(function(p,i){['club','country'].forEach(function(k){B.push({build:function(){return playerQ(i,k)}})})});
+  W.forEach(function(w,i){C.push({build:function(){return wordQ(i)}})});
+  return [A,B,C];
+}
+function renderDaily(){
+  var n=dayNum(),pools=dailyPools(),h='';
+  pools.forEach(function(pool,ci){
+    var o=shuf(pool,hashStr(TKEY+':'+ci)),it=o[((n%o.length)+o.length)%o.length],q=it.build();
+    h+='<div class="dq"><div class="dnum">문제 '+(ci+1)+'</div>'+(it.m?'<div class="kick">'+kick(it.m)+'</div>'+scoreHtml(it.m):'')+quizHtml('d'+n+'-'+ci,q)+'</div>';
+  });
+  $('dailyq').innerHTML=h;
+  $('dailynote').textContent=dayLabel(n)+' · 응원 팀: '+TKO+' · 날마다 새 문제 3개가 나와요. 첫 번째에 맞히면 별을 받아요.';
+}
+function renderTeams(){
+  $('teambox').innerHTML=TORDER.map(function(k){return '<button type="button" data-team="'+k+'" aria-pressed="'+(k===TKEY?'true':'false')+'">'+esc(TEAMS[k].ko)+'</button>'}).join('');
+}
+function renderHead(){
+  $('subt').textContent='축구로 배우는 영어 · '+TKO+' 편';
+  $('plsub').textContent=TKO+' 선수와 다른 팀 스타도 만나 봐요. 소속팀은 2026년 12월 초에 확인한 정보예요.';
+  $('mathsub').textContent=TKO+'의 최근 다섯 경기로 덧셈과 비교를 해 봐요.';
+}
+function renderAll(){WH=null;renderTeams();renderHead();renderDaily();renderNews();renderPlayers();newWho();renderMath()}
+function setTeam(k){applyTeam(k);try{localStorage.setItem('ke_team',TKEY)}catch(e){}renderAll()}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t.closest)return;
+  var tm=t.closest('[data-team]');if(tm){setTeam(tm.getAttribute('data-team'));return}
+  var w=t.closest('.w');if(w){openWord(w.getAttribute('data-w'),w);return}
+  var rd=t.closest('[data-read]');if(rd){var p=rd.closest('.card').querySelector('.txt');speak(p.getAttribute('data-say'),0.75);return}
+  var wo=t.closest('[data-who]');if(wo){onWho(parseInt(wo.getAttribute('data-who'),10));return}
+  var op=t.closest('.opt');if(op){onOpt(op);return}
+  var go=t.closest('[data-go]');if(go){var el=$(go.getAttribute('data-go'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  var ti=t.closest('.tile');if(ti){onTile(parseInt(ti.getAttribute('data-t'),10));return}
+  var rm=t.closest('[data-rm]');if(rm){onRemove(parseInt(rm.getAttribute('data-rm'),10));return}
+  var sy=t.closest('[data-say]');if(sy&&sy.tagName==='BUTTON'){speak(sy.getAttribute('data-say'),0.7);return}
+  var dl=t.closest('[data-del]');if(dl){BAG.splice(parseInt(dl.getAttribute('data-del'),10),1);saveBag();renderBag();refreshSave();return}
+});
+$('sh-close').addEventListener('click',function(){$('sheet').classList.remove('open');var on=document.querySelectorAll('.w.on');for(var i=0;i<on.length;i++)on[i].classList.remove('on')});
+$('sh-hear').addEventListener('click',function(){if(cur)speak(cur,0.7)});
+$('sh-save').addEventListener('click',function(){if(cur&&!inBag(cur)){BAG.push(cur);saveBag();renderBag();refreshSave()}});
+$('sp-hear').addEventListener('click',function(){speak(W[wi][0],0.6)});
+$('sp-clear').addEventListener('click',function(){tiles.forEach(function(t){t.used=false});placed=[];drawSpell()});
+$('sp-check').addEventListener('click',checkSpell);
+$('sp-next').addEventListener('click',function(){wi=(wi+1)%W.length;loadSpell()});
+
+$('who-more').addEventListener('click',function(){if(WH&&WH.shown<cluesFor(WH.p).length){WH.shown++;drawWho()}});
+$('who-read').addEventListener('click',function(){speak($('who-clues').getAttribute('data-say'),0.75)});
+$('who-new').addEventListener('click',newWho);
+function setMode(m){MODE=m;try{localStorage.setItem('ke_mode',m)}catch(e){}
+  $('md-start').setAttribute('aria-pressed',m==='start'?'true':'false');$('md-normal').setAttribute('aria-pressed',m==='normal'?'true':'false');
+  renderDaily();renderNews();renderPlayers();renderMath();if(WH)drawWho();}
+$('md-start').addEventListener('click',function(){setMode('start')});
+$('md-normal').addEventListener('click',function(){setMode('normal')});
+var st0='barca';try{st0=localStorage.getItem('ke_team')||'barca'}catch(e){}
+applyTeam(st0);showStars();renderAll();loadSpell();renderBag();
+$('md-start').setAttribute('aria-pressed',MODE==='start'?'true':'false');$('md-normal').setAttribute('aria-pressed',MODE==='normal'?'true':'false');
+window.__ke={TEAMS:TEAMS,W:W,NW:NW,KO:KO,cluesFor:cluesFor,getWH:function(){return WH},get M(){return M},get P(){return P},get TN(){return TN},get TKEY(){return TKEY},setDay:function(n){DAYOVR=n;renderDaily()},setTeam:setTeam};
+})();
+</script>
+</body>
+</html>
