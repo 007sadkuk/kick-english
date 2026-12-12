@@ -331,7 +331,18 @@ function cap(w){return w.charAt(0).toUpperCase()+w.slice(1)}
 function $(id){return document.getElementById(id)}
 function gl(n){return n===1?'goal':'goals'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function speak(t,rate){try{var s=window.speechSynthesis;if(!s)return;s.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/(\d)\s*[–-]\s*(\d)/g,'$1 to $2'));u.lang='en-US';u.rate=rate||0.8;var vs=s.getVoices();var v=vs.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||vs.filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;s.speak(u);}catch(e){}}
+var toastT=null;
+function noVoice(){var el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;z-index:30;background:#0B1F3A;color:#fff;border-radius:14px;padding:12px 16px;font-size:16px;line-height:1.5;box-shadow:0 8px 28px rgba(0,0,0,.35)';document.body.appendChild(el)}
+  el.textContent='이 화면에서는 영어 소리가 안 나와요. 휴대폰 크롬/사파리 같은 브라우저에서 이 페이지 주소를 직접 열어 보세요. 무음 모드와 볼륨도 확인해 주세요.';el.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){el.style.display='none'},6000)}
+function speak(t,rate){try{var s=window.speechSynthesis;if(!s||typeof SpeechSynthesisUtterance==='undefined'){noVoice();return}
+  if(s.speaking||s.pending)s.cancel();
+  var u=new SpeechSynthesisUtterance(String(t).replace(/(\d)\s*[–-]\s*(\d)/g,'$1 to $2'));u.lang='en-US';u.rate=rate||0.8;u.volume=1;
+  var vs=s.getVoices();var v=vs.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||vs.filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;
+  var started=false;u.onstart=function(){started=true};u.onerror=function(e){if(!e||e.error!=='canceled'&&e.error!=='interrupted')noVoice()};
+  if(s.paused)s.resume();
+  s.speak(u);
+  setTimeout(function(){if(!started&&!s.speaking)noVoice()},2000);
+ }catch(e){noVoice()}}
 function saveStars(){try{localStorage.setItem('ke_stars',String(STARS))}catch(e){}}
 function showStars(){$('stars').textContent='별 '+STARS+'개'}
 function award(key){if(SEEN[key])return;SEEN[key]=1;STARS++;saveStars();showStars()}
